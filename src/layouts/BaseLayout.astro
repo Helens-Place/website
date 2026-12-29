@@ -15,9 +15,11 @@ interface Props {
   image?: string;
   /** Extra JSON-LD objects for this page, e.g. FAQPage or Service. */
   schema?: Record<string, unknown>[];
+  /** Keep this page out of search results (the 404 and thank-you pages). */
+  noindex?: boolean;
 }
 
-const { title, description, image = 'helen-hero.jpg', schema = [] } = Astro.props;
+const { title, description, image = 'helen-hero.jpg', schema = [], noindex = false } = Astro.props;
 const site = await getEntry('settings', 'site');
 const s = site!.data;
 /* One form of every address: no .html, no index, no trailing slash, matching
@@ -92,7 +94,7 @@ const siteGraph = {
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
